@@ -14,7 +14,19 @@ import (
 )
 
 func TestCat_Elasticsearch(t *testing.T) {
-	wantIndices := []opensearchapi.CatIndexResp{}
+	wantIndices := []opensearchapi.CatIndexResp{
+		{
+			Health:           "yellow",
+			Status:           "open",
+			Index:            "movies",
+			UUID:             "hJQtYdu9Rj-R1xOqaKAE_g",
+			Primary:          ptr.To(1),
+			Replica:          ptr.To(1),
+			DocsCount:        ptr.To(3),
+			DocDeleted:       ptr.To(3),
+			StoreSize:        ptr.To("13kb"),
+			PrimaryStoreSize: ptr.To("13kb"),
+		}}
 	wantResponse := &opensearch.Response{
 		StatusCode: 200,
 		Header:     http.Header{"Content-Type": []string{"application/json"}, "X-Elastic-Product": []string{"Elasticsearch"}},

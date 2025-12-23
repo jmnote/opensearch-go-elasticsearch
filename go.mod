@@ -3,6 +3,8 @@ module github.com/jmnote/opensearch-go-elasticsearch
 go 1.24.0
 
 require (
+	github.com/elastic/go-elasticsearch/v7 v7.17.10
+	github.com/elastic/go-elasticsearch/v8 v8.19.1
 	github.com/elastic/go-elasticsearch/v9 v9.2.1
 	github.com/opensearch-project/opensearch-go/v4 v4.5.0
 	github.com/stretchr/testify v1.10.0

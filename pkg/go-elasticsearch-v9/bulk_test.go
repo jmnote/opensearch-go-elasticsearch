@@ -37,12 +37,14 @@ func bulkBody() io.ReadSeeker {
 }
 
 func TestBulk_FluentBit(t *testing.T) {
+	wantErr := "the client noticed that the server is not Elasticsearch and we do not support this unknown product"
+
 	es, err := elasticsearch.NewClient(fluentBitCfg)
 	require.NoError(t, err)
 	require.NotNil(t, es)
 
 	res, err := es.Info()
-	require.EqualError(t, err, "the client noticed that the server is not Elasticsearch and we do not support this unknown product")
+	require.EqualError(t, err, wantErr)
 	require.Nil(t, res)
 }
 
@@ -63,11 +65,13 @@ func TestBulk_Elasticsearch(t *testing.T) {
 }
 
 func TestBulk_OpenSearch(t *testing.T) {
+	wantErr := "the client noticed that the server is not Elasticsearch and we do not support this unknown product"
+
 	es, err := elasticsearch.NewClient(openSearchConfig)
 	require.NoError(t, err)
 	require.NotNil(t, es)
 
 	res, err := es.Info()
-	require.EqualError(t, err, "the client noticed that the server is not Elasticsearch and we do not support this unknown product")
+	require.EqualError(t, err, wantErr)
 	require.Nil(t, res)
 }
